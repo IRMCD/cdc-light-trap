@@ -1,0 +1,10 @@
+partdown 3
+part "Nut" {
+  material "304 stainless"
+  color "#b9bec2"
+  bought
+  designation "1/4-20 nylon insert lock nut, stainless"
+  sketch plan on xy { hex = ngon(6, across: 11.1 mm) - circle(d: 6.35 mm) }
+  nut = extrude(plan, 7.9 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

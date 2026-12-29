@@ -1,0 +1,61 @@
+partdown 3
+part "Trap body" {
+  material "ASA"
+  color "#d5d9d8"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG", warning "PETG softens sooner and ages faster in direct sun"
+
+  param od: length = 89 mm in 80..110 mm "Outside diameter"
+  param wall: length = 2.5 mm in 2..4 mm "Wall"
+  param height: length = 112.5 mm in 100..250 mm "Tube height"
+  param mount_z: length = 50.5 mm in 45..120 mm "Height of the motor mount screws"
+  param bead: length = 2.5 mm in 1..3 mm "How far the net bead sticks out"
+  param collar: length = 1.5 mm in 0.5 mm..3 mm "Extra thickness at the top screws"
+  param collar_h: length = 18 mm in 16 mm..24 mm "Height of the thicker top"
+  param crown_spread: angle = 9.5 deg in 6 deg..12 deg "Angle from a leg's middle to its screws"
+  let r = od / 2
+  let top_r = r + collar
+
+  // The air tube. 89 mm is the 3.5 in acrylic tube of a standard trap, so existing nets fit.
+  sketch tube_plan on xy { ring = circle(r: r) - circle(r: r - wall) }
+  tube = extrude(tube_plan, height)
+
+  // The net's sleeve and its band catch above this bead. Its slopes print without support.
+  sketch bead_half on xz { half = polygon([[r - 1 mm, 0], [r + bead - 0.8 mm, 0], [r + bead, 0.8 mm], [r + bead, 3.5 mm], [r, 3.5 mm + bead], [r - 1 mm, 3.5 mm + bead]]) }
+  net_bead = revolve(bead_half, axis: y)
+
+  // A thicker collar round the top screws, which carry the whole trap. Its slope prints without support.
+  sketch collar_half on xz { half = polygon([[r - 1 mm, height - collar_h - collar], [r, height - collar_h - collar], [top_r, height - collar_h], [top_r, height], [r - 1 mm, height]]) }
+  top_collar = revolve(collar_half, axis: y)
+
+  // Three screws hold the motor mount.
+  frame mount_side = place(origin: [0, r, mount_z], z: [0, 1, 0])
+  mount_hole = hole(mount_side, at: [0, 0], d: 3.4 mm, depth: wall + 1 mm)
+  mount_holes = spin(mount_hole, count: 3, about: z)
+
+  // Six screws hold the crown, two in each leg, to share the pull.
+  frame crown_side = place(origin: [top_r * sin(crown_spread), top_r * cos(crown_spread), height - 9 mm], z: [sin(crown_spread), cos(crown_spread), 0])
+  crown_hole = hole(crown_side, at: [0, 0], d: 3.4 mm, depth: wall + collar + 1 mm)
+  crown_holes = spin(crown_hole, count: 3, about: z)
+  frame crown_side_b = place(origin: [-top_r * sin(crown_spread), top_r * cos(crown_spread), height - 9 mm], z: [-sin(crown_spread), cos(crown_spread), 0])
+  crown_hole_b = hole(crown_side_b, at: [0, 0], d: 3.4 mm, depth: wall + collar + 1 mm)
+  crown_holes_b = spin(crown_hole_b, count: 3, about: z)
+
+  // Lets the crown's tongues start easily.
+  mouth = chamfer(edges(tube.top, tube.side(ring.rim), near: [r - wall, 0, height]), 0.8 mm)
+
+  // Shows which way the air must go, to check the motor's polarity.
+  sketch arrow_plan on xz {
+    arrow = polygon([[-4 mm, 65 mm], [-4 mm, 39 mm], [-11 mm, 39 mm], [0, 23 mm], [11 mm, 39 mm], [4 mm, 39 mm], [4 mm, 65 mm]])
+    word = text("AIR", height: 9 mm, font: bold, at: [0, 71 mm], align: center)
+  }
+  arrow_mark = extrude(arrow_plan, 0.8 mm, wrap: tube.side(ring.rim).near([0, -r, 47 mm]))
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rim = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame mount_center = place(origin: [0, 0, mount_z - 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mount_screws = spin(mount_side, count: 3, about: z)
+  frame crown_screws = spin(crown_side, count: 3, about: z)
+  frame crown_screws_b = spin(crown_side_b, count: 3, about: z)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

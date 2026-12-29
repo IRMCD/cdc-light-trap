@@ -1,0 +1,75 @@
+partdown 3
+part "Bycatch screen" {
+  material "ASA"
+  color "#e9ecea"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG", warning "PETG softens sooner and ages faster in direct sun"
+
+  param opening: length = 6.35 mm in 4 mm..12 mm "Screen opening"
+  param bar: length = 1.2 mm in 1.2 mm..2.5 mm "Bar width"
+  param inner_r: length = 46.5 mm in 46.3 mm..48 mm "Inside radius, just over the tube's thick top"
+  param spread: angle = 9.5 deg in 6 deg..12 deg "Angle from a leg's middle to its screws"
+  param wall: length = 2.2 mm in 1.8 mm..3 mm "Screen thickness"
+  param top_z: length = 56.5 mm in 50 mm..70 mm "Height of the top grate above the tube"
+  param hole_r: length = 24.7 mm in 24.2 mm..26 mm "Radius of the hole for the lid adapter"
+  param skirt: length = 20 mm in 19 mm..24 mm "How far it reaches down the tube"
+  let outer_r = inner_r + wall
+  // Rounded up, so that no opening is wider than asked for.
+  let ribs = ceil(2 * pi * inner_r / (opening + bar))
+  let pitch = opening + bar
+  let rows = floor((top_z - 1 mm) / pitch) - 1
+  let band_top = top_z - (rows + 1) * pitch
+  let across = 2 * ceil(inner_r / pitch) + 1
+
+  // The solid band that slides over the top of the tube.
+  sketch band_plan on xy(-skirt) { ring = circle(r: outer_r) - circle(r: inner_r) }
+  band = extrude(band_plan, skirt + band_top)
+
+  // Upright bars all the way around the light.
+  sketch rib_plan on xy {
+    bars = spin(rect(12 mm, bar, center: [inner_r + 1 mm, 0 mm]), count: ribs)
+    ring = circle(r: outer_r) - circle(r: inner_r)
+    uprights = bars & ring
+  }
+  uprights = extrude(rib_plan, top_z + 1 mm)
+
+  // Thin hoops turn the gaps into square openings.
+  sketch hoop_plan on xz {
+    hoops = repeat(rect(wall - 0.5 mm, bar, center: [inner_r + wall / 2, band_top + pitch - bar / 2]), at: row(from: [0 mm, 0 mm], to: [0 mm, pitch * (rows - 1)], count: rows))
+  }
+  hoops = revolve(hoop_plan, axis: y)
+
+  // The top grate closes the gaps between the crown's spokes. It prints flat on the bed.
+  sketch grate_plan on xy(top_z) {
+    disc = circle(r: outer_r) - circle(r: hole_r)
+    lines = repeat(rect(bar, 100 mm), at: grid(center: [0 mm, 0 mm], count: [across, 1], step: [pitch, pitch]))
+    cross_lines = repeat(rect(100 mm, bar), at: grid(center: [0 mm, 0 mm], count: [1, across], step: [pitch, pitch]))
+    rims = circle(r: outer_r) - circle(r: inner_r - 0.6 mm) + circle(r: hole_r + 1.8 mm) - circle(r: hole_r)
+    grate = (lines + cross_lines) & disc
+    all_of_it = grate + rims
+  }
+  grate = extrude(grate_plan, 2 mm)
+
+  // A slot for each of the six crown screws. Turn the screen clockwise and it settles over their heads.
+  sketch slot_plan on xz {
+    entry = polygon([[10.1 mm, -skirt - 1 mm], [3.3 mm, -skirt - 1 mm], [3.3 mm, -17.5 mm], [-3.3 mm, -13.7 mm], [-3.3 mm, -5.9 mm], [3.3 mm, -5.9 mm], [3.3 mm, -7.1 mm], [10.1 mm, -7.1 mm]])
+  }
+  // The sloped ledge under each head prints without support.
+  slot = cut(slot_plan, from: 40 mm, depth: 12 mm)
+  slot_b = spin(slot, count: 2, step: 2 * spread, about: z)
+  slots = spin(slot + slot_b, count: 3, about: z)
+
+  // The battery lead leaves here, under one opening beside the rear leg.
+  let lead_a = (floor(ribs / 3) + 1.5) * 360 deg / ribs
+  let near_r = inner_r - 2 mm
+  let far_r = outer_r + 2 mm
+  let half_w = 2.5 mm
+  // It stays open at the bottom, so the screen drops over a lead that is already soldered.
+  sketch lead_plan on xy(2.5 mm) {
+    gap = polygon([[near_r * cos(lead_a) - half_w * sin(lead_a), near_r * sin(lead_a) + half_w * cos(lead_a)], [near_r * cos(lead_a) + half_w * sin(lead_a), near_r * sin(lead_a) - half_w * cos(lead_a)], [far_r * cos(lead_a) + half_w * sin(lead_a), far_r * sin(lead_a) - half_w * cos(lead_a)], [far_r * cos(lead_a) - half_w * sin(lead_a), far_r * sin(lead_a) + half_w * cos(lead_a)]])
+  }
+  lead_gap = cut(lead_plan, depth: skirt + 3.5 mm)
+
+  frame rim = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [cos(spread), sin(spread), 0])
+  frame print_bed = place(origin: [0 mm, 0 mm, top_z + 2 mm], z: [0, 0, 1])
+}

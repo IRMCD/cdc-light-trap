@@ -1,0 +1,15 @@
+partdown 3
+part "Screw" {
+  material "304 stainless"
+  color "#8f969a"
+  bought
+  designation "3 x 10 mm pan head thread forming screw for plastic, stainless"
+  sketch head_plan on xy { disc = circle(d: 5.6 mm) }
+  head = extrude(head_plan, 2.2 mm)
+  dome = fillet(edges(head.top, head.sides), 0.9 mm)
+  sketch slot_plan on head.top { socket = ngon(6, across: 2 mm) }
+  socket = cut(slot_plan, depth: 1.2 mm)
+  sketch shank_plan on xy(-10 mm) { disc = circle(d: 3 mm) }
+  shank = extrude(shank_plan, 10.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

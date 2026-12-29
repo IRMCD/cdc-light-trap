@@ -1,0 +1,11 @@
+partdown 3
+part "Washer" {
+  material "304 stainless"
+  color "#b9bec2"
+  bought
+  designation "1/4 in fender washer, stainless, with rubber face"
+  sketch plan on xy { ring = circle(d: 25 mm) - circle(d: 6.8 mm) }
+  ring = extrude(plan, 1.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

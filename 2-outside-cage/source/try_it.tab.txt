@@ -1,0 +1,2321 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.161",
+ "migratedFrom": "162g4xj=6ydlc5_1onb476",
+ "physics": 6,
+ "result": "illustrated",
+ "place": "forest",
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "1287.5 mm"
+  ],
+  "hollow": [
+   "body",
+   "net",
+   "crown"
+  ]
+ },
+ "props": {
+  "mosquito1": {
+   "at": [
+    "223 mm",
+    "7 mm",
+    "1298 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "209 deg"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "13 mm",
+      "3.4 mm",
+      "3.4 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      "12 deg",
+      0
+     ],
+     "color": "#4a3b30",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6 mm",
+      "5 mm",
+      "5 mm"
+     ],
+     "at": [
+      "3 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#5b4a3c",
+     "ghost": true
+    },
+    {
+     "ball": "3.4 mm",
+     "at": [
+      "7 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "8 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "14 mm",
+       0,
+       "-3 mm"
+      ]
+     ],
+     "d": "0.8 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "box": [
+      "5 mm",
+      "20 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "5 mm"
+     ],
+     "color": "#d9e2e6",
+     "finish": "frosted",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "-8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "-10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "-10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "-13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    }
+   ]
+  },
+  "mosquito2": {
+   "at": [
+    "-262 mm",
+    "-25 mm",
+    "1307 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "346 deg"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "13 mm",
+      "3.4 mm",
+      "3.4 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      "12 deg",
+      0
+     ],
+     "color": "#4a3b30",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6 mm",
+      "5 mm",
+      "5 mm"
+     ],
+     "at": [
+      "3 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#5b4a3c",
+     "ghost": true
+    },
+    {
+     "ball": "3.4 mm",
+     "at": [
+      "7 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "8 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "14 mm",
+       0,
+       "-3 mm"
+      ]
+     ],
+     "d": "0.8 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "box": [
+      "5 mm",
+      "20 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "5 mm"
+     ],
+     "color": "#d9e2e6",
+     "finish": "frosted",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "-8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "-10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "-10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "-13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    }
+   ]
+  },
+  "mosquito3": {
+   "at": [
+    "131 mm",
+    "-168 mm",
+    "1354 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "484 deg"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "13 mm",
+      "3.4 mm",
+      "3.4 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      "12 deg",
+      0
+     ],
+     "color": "#4a3b30",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6 mm",
+      "5 mm",
+      "5 mm"
+     ],
+     "at": [
+      "3 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#5b4a3c",
+     "ghost": true
+    },
+    {
+     "ball": "3.4 mm",
+     "at": [
+      "7 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "8 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "14 mm",
+       0,
+       "-3 mm"
+      ]
+     ],
+     "d": "0.8 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "box": [
+      "5 mm",
+      "20 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "5 mm"
+     ],
+     "color": "#d9e2e6",
+     "finish": "frosted",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "-8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "-10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "-10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "-13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    }
+   ]
+  },
+  "mosquito4": {
+   "at": [
+    "49 mm",
+    "115 mm",
+    "1430 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "621 deg"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "13 mm",
+      "3.4 mm",
+      "3.4 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      "12 deg",
+      0
+     ],
+     "color": "#4a3b30",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6 mm",
+      "5 mm",
+      "5 mm"
+     ],
+     "at": [
+      "3 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#5b4a3c",
+     "ghost": true
+    },
+    {
+     "ball": "3.4 mm",
+     "at": [
+      "7 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "8 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "14 mm",
+       0,
+       "-3 mm"
+      ]
+     ],
+     "d": "0.8 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "box": [
+      "5 mm",
+      "20 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "5 mm"
+     ],
+     "color": "#d9e2e6",
+     "finish": "frosted",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "-8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "-10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "-10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "-13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    }
+   ]
+  },
+  "mosquito5": {
+   "at": [
+    "-239 mm",
+    "-165 mm",
+    "1320 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "759 deg"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "13 mm",
+      "3.4 mm",
+      "3.4 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      "12 deg",
+      0
+     ],
+     "color": "#4a3b30",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6 mm",
+      "5 mm",
+      "5 mm"
+     ],
+     "at": [
+      "3 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#5b4a3c",
+     "ghost": true
+    },
+    {
+     "ball": "3.4 mm",
+     "at": [
+      "7 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "8 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "14 mm",
+       0,
+       "-3 mm"
+      ]
+     ],
+     "d": "0.8 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "box": [
+      "5 mm",
+      "20 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "5 mm"
+     ],
+     "color": "#d9e2e6",
+     "finish": "frosted",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "-8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "-10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "-10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "-13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    }
+   ]
+  },
+  "mosquito6": {
+   "at": [
+    "283 mm",
+    "-70 mm",
+    "1331 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "896 deg"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "13 mm",
+      "3.4 mm",
+      "3.4 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      "12 deg",
+      0
+     ],
+     "color": "#4a3b30",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6 mm",
+      "5 mm",
+      "5 mm"
+     ],
+     "at": [
+      "3 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#5b4a3c",
+     "ghost": true
+    },
+    {
+     "ball": "3.4 mm",
+     "at": [
+      "7 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "8 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "14 mm",
+       0,
+       "-3 mm"
+      ]
+     ],
+     "d": "0.8 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "box": [
+      "5 mm",
+      "20 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "5 mm"
+     ],
+     "color": "#d9e2e6",
+     "finish": "frosted",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "-8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "-10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "-10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "-13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    }
+   ]
+  },
+  "mosquito7": {
+   "at": [
+    "-171 mm",
+    "38 mm",
+    "1298 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "1034 deg"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "13 mm",
+      "3.4 mm",
+      "3.4 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      "12 deg",
+      0
+     ],
+     "color": "#4a3b30",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6 mm",
+      "5 mm",
+      "5 mm"
+     ],
+     "at": [
+      "3 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#5b4a3c",
+     "ghost": true
+    },
+    {
+     "ball": "3.4 mm",
+     "at": [
+      "7 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "8 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "14 mm",
+       0,
+       "-3 mm"
+      ]
+     ],
+     "d": "0.8 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "box": [
+      "5 mm",
+      "20 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "5 mm"
+     ],
+     "color": "#d9e2e6",
+     "finish": "frosted",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "-8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "-10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "-10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "-13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    }
+   ]
+  },
+  "mosquito8": {
+   "at": [
+    "5 mm",
+    "-198 mm",
+    "1454 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "1171 deg"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "13 mm",
+      "3.4 mm",
+      "3.4 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      "12 deg",
+      0
+     ],
+     "color": "#4a3b30",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6 mm",
+      "5 mm",
+      "5 mm"
+     ],
+     "at": [
+      "3 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#5b4a3c",
+     "ghost": true
+    },
+    {
+     "ball": "3.4 mm",
+     "at": [
+      "7 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "8 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "14 mm",
+       0,
+       "-3 mm"
+      ]
+     ],
+     "d": "0.8 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "box": [
+      "5 mm",
+      "20 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "5 mm"
+     ],
+     "color": "#d9e2e6",
+     "finish": "frosted",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "-8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "-10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "-10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "-13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    }
+   ]
+  },
+  "mosquito9": {
+   "at": [
+    "206 mm",
+    "69 mm",
+    "1431 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "1309 deg"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "13 mm",
+      "3.4 mm",
+      "3.4 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      "12 deg",
+      0
+     ],
+     "color": "#4a3b30",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6 mm",
+      "5 mm",
+      "5 mm"
+     ],
+     "at": [
+      "3 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#5b4a3c",
+     "ghost": true
+    },
+    {
+     "ball": "3.4 mm",
+     "at": [
+      "7 mm",
+      0,
+      "2 mm"
+     ],
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "8 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "14 mm",
+       0,
+       "-3 mm"
+      ]
+     ],
+     "d": "0.8 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "box": [
+      "5 mm",
+      "20 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "5 mm"
+     ],
+     "color": "#d9e2e6",
+     "finish": "frosted",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "8 mm",
+       "-8 mm",
+       "4 mm"
+      ],
+      [
+       "11.2 mm",
+       "-10.4 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       0,
+       "1 mm"
+      ],
+      [
+       "-4 mm",
+       "-10 mm",
+       "4 mm"
+      ],
+      [
+       "-5.6 mm",
+       "-13 mm",
+       "-9 mm"
+      ]
+     ],
+     "d": "0.7 mm",
+     "color": "#33291f",
+     "ghost": true
+    }
+   ]
+  },
+  "branch": {
+   "at": [
+    0,
+    0,
+    "1587 mm"
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-900 mm",
+       "60 mm",
+       "60 mm"
+      ],
+      [
+       "-450 mm",
+       "15 mm",
+       "25 mm"
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       "380 mm",
+       "-15 mm",
+       "8 mm"
+      ],
+      [
+       "800 mm",
+       "30 mm",
+       "70 mm"
+      ]
+     ],
+     "d": [
+      "74 mm",
+      "62 mm",
+      "54 mm",
+      "44 mm",
+      "30 mm"
+     ],
+     "material": "Oak",
+     "color": "#6b5542"
+    },
+    {
+     "tube": [
+      [
+       "380 mm",
+       "-15 mm",
+       "8 mm"
+      ],
+      [
+       "520 mm",
+       "-90 mm",
+       "90 mm"
+      ],
+      [
+       "610 mm",
+       "-120 mm",
+       "190 mm"
+      ]
+     ],
+     "d": [
+      "26 mm",
+      "18 mm",
+      "10 mm"
+     ],
+     "material": "Oak",
+     "color": "#6b5542"
+    }
+   ]
+  },
+  "cooler": {
+   "at": [
+    "-300 mm",
+    "20 mm",
+    "1240 mm"
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "92 mm",
+       0
+      ],
+      [
+       "98 mm",
+       "12 mm"
+      ],
+      [
+       "98 mm",
+       "200 mm"
+      ],
+      [
+       "92 mm",
+       "212 mm"
+      ],
+      [
+       0,
+       "212 mm"
+      ]
+     ],
+     "color": "#d9622b",
+     "material": "HDPE"
+    },
+    {
+     "lathe": [
+      [
+       0,
+       "212 mm"
+      ],
+      [
+       "96 mm",
+       "212 mm"
+      ],
+      [
+       "96 mm",
+       "236 mm"
+      ],
+      [
+       "80 mm",
+       "248 mm"
+      ],
+      [
+       0,
+       "248 mm"
+      ]
+     ],
+     "color": "#f1eee6",
+     "material": "HDPE"
+    }
+   ]
+  },
+  "co2": {
+   "at": [
+    "-300 mm",
+    "20 mm",
+    "1240 mm"
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "96 mm",
+       "-20 mm",
+       "20 mm"
+      ],
+      [
+       "118 mm",
+       "-25 mm",
+       "8 mm"
+      ],
+      [
+       "136 mm",
+       "-25 mm",
+       "-50 mm"
+      ],
+      [
+       "140 mm",
+       "-20 mm",
+       "-130 mm"
+      ]
+     ],
+     "d": [
+      "8 mm",
+      "16 mm",
+      "30 mm",
+      "44 mm"
+     ],
+     "flow": "70 mm/s",
+     "color": "#f4f8fa",
+     "opacity": 0.35
+    }
+   ]
+  }
+ },
+ "air": {},
+ "ropes": [
+  {
+   "path": [
+    [
+     0,
+     0,
+     "1512 mm"
+    ],
+    [
+     0,
+     0,
+     "1562 mm"
+    ]
+   ],
+   "color": "#c9b98f",
+   "d": "4 mm"
+  },
+  {
+   "path": [
+    [
+     "-300 mm",
+     "20 mm",
+     "1486 mm"
+    ],
+    [
+     "-300 mm",
+     "20 mm",
+     "1587 mm"
+    ]
+   ],
+   "color": "#c9b98f",
+   "d": "4 mm"
+  }
+ ],
+ "joints": {
+  "spin": {
+   "sound": "motor"
+  }
+ },
+ "camera": {
+  "from": [
+   "18 deg",
+   "7 deg"
+  ],
+  "at": [
+   "-40 mm",
+   0,
+   "1280 mm"
+  ],
+  "span": "960 mm"
+ },
+ "scenes": [
+  {
+   "title": "Night catch",
+   "duration": "11 s",
+   "expect": [],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "net",
+     "opacity": 0.4
+    },
+    {
+     "t": "0.6 s",
+     "for": "0.5 s",
+     "change": "lamp",
+     "color": "#ffe2a0",
+     "glow": 1,
+     "button": "Switch it on"
+    },
+    {
+     "t": "0.6 s",
+     "for": "1 s",
+     "spin": "spin",
+     "spinSpeed": "2000 rpm"
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.9 s",
+     "change": "mosquito1",
+     "shift": [
+      "131.9 mm",
+      "-40.2 mm",
+      "155.4 mm"
+     ]
+    },
+    {
+     "t": "2.5 s",
+     "for": "0.6 s",
+     "change": "mosquito1",
+     "shift": [
+      "176 mm",
+      "-101.8 mm",
+      "102.4 mm"
+     ]
+    },
+    {
+     "t": "3.1 s",
+     "for": "0.35 s",
+     "change": "mosquito1",
+     "shift": [
+      "183 mm",
+      "-101.8 mm",
+      "-15.1 mm"
+     ]
+    },
+    {
+     "t": "3.45 s",
+     "for": "0.5 s",
+     "change": "mosquito1",
+     "shift": [
+      "173.5 mm",
+      "-110.7 mm",
+      "-215.1 mm"
+     ]
+    },
+    {
+     "t": "2.35 s",
+     "for": "0.9 s",
+     "change": "mosquito2",
+     "shift": [
+      "133.5 mm",
+      "21.4 mm",
+      "145.6 mm"
+     ]
+    },
+    {
+     "t": "3.25 s",
+     "for": "0.6 s",
+     "change": "mosquito2",
+     "shift": [
+      "226.1 mm",
+      "87.1 mm",
+      "92.6 mm"
+     ]
+    },
+    {
+     "t": "3.85 s",
+     "for": "0.35 s",
+     "change": "mosquito2",
+     "shift": [
+      "233.1 mm",
+      "87.1 mm",
+      "-24.9 mm"
+     ]
+    },
+    {
+     "t": "4.2 s",
+     "for": "0.5 s",
+     "change": "mosquito2",
+     "shift": [
+      "259.7 mm",
+      "63.8 mm",
+      "-202.9 mm"
+     ]
+    },
+    {
+     "t": "3.1 s",
+     "for": "0.9 s",
+     "change": "mosquito3",
+     "shift": [
+      "81.8 mm",
+      "0.4 mm",
+      "98.7 mm"
+     ]
+    },
+    {
+     "t": "4 s",
+     "for": "0.6 s",
+     "change": "mosquito3",
+     "shift": [
+      "190.9 mm",
+      "14.8 mm",
+      "45.7 mm"
+     ]
+    },
+    {
+     "t": "4.6 s",
+     "for": "0.35 s",
+     "change": "mosquito3",
+     "shift": [
+      "197.9 mm",
+      "14.7 mm",
+      "-71.8 mm"
+     ]
+    },
+    {
+     "t": "4.95 s",
+     "for": "0.5 s",
+     "change": "mosquito3",
+     "shift": [
+      "234.9 mm",
+      "28.5 mm",
+      "-227.8 mm"
+     ]
+    },
+    {
+     "t": "3.85 s",
+     "for": "0.9 s",
+     "change": "mosquito4",
+     "shift": [
+      "95.9 mm",
+      "-41.9 mm",
+      "22.9 mm"
+     ]
+    },
+    {
+     "t": "4.75 s",
+     "for": "0.6 s",
+     "change": "mosquito4",
+     "shift": [
+      "99.2 mm",
+      "-30.8 mm",
+      "-30.1 mm"
+     ]
+    },
+    {
+     "t": "5.35 s",
+     "for": "0.35 s",
+     "change": "mosquito4",
+     "shift": [
+      "106.2 mm",
+      "-30.8 mm",
+      "-147.6 mm"
+     ]
+    },
+    {
+     "t": "5.7 s",
+     "for": "0.5 s",
+     "change": "mosquito4",
+     "shift": [
+      "104.8 mm",
+      "-10.6 mm",
+      "-281.6 mm"
+     ]
+    },
+    {
+     "t": "4.6 s",
+     "for": "0.9 s",
+     "change": "mosquito5",
+     "shift": [
+      "157 mm",
+      "-42.3 mm",
+      "132.8 mm"
+     ]
+    },
+    {
+     "t": "5.5 s",
+     "for": "0.6 s",
+     "change": "mosquito5",
+     "shift": [
+      "268 mm",
+      "-21.9 mm",
+      "79.8 mm"
+     ]
+    },
+    {
+     "t": "6.1 s",
+     "for": "0.35 s",
+     "change": "mosquito5",
+     "shift": [
+      "275 mm",
+      "-22 mm",
+      "-37.7 mm"
+     ]
+    },
+    {
+     "t": "6.45 s",
+     "for": "0.5 s",
+     "change": "mosquito5",
+     "shift": [
+      "271.6 mm",
+      "-40.4 mm",
+      "-237.7 mm"
+     ]
+    },
+    {
+     "t": "5.35 s",
+     "for": "0.9 s",
+     "change": "mosquito6",
+     "shift": [
+      "152.2 mm",
+      "-3.1 mm",
+      "122.4 mm"
+     ]
+    },
+    {
+     "t": "6.25 s",
+     "for": "0.6 s",
+     "change": "mosquito6",
+     "shift": [
+      "265.3 mm",
+      "-50.5 mm",
+      "69.4 mm"
+     ]
+    },
+    {
+     "t": "6.85 s",
+     "for": "0.35 s",
+     "change": "mosquito6",
+     "shift": [
+      "272.3 mm",
+      "-50.5 mm",
+      "-48.1 mm"
+     ]
+    },
+    {
+     "t": "7.2 s",
+     "for": "0.5 s",
+     "change": "mosquito6",
+     "shift": [
+      "307.6 mm",
+      "-66.6 mm",
+      "-226.1 mm"
+     ]
+    },
+    {
+     "t": "6.1 s",
+     "for": "0.9 s",
+     "change": "mosquito7",
+     "shift": [
+      "82.4 mm",
+      "19 mm",
+      "154.8 mm"
+     ]
+    },
+    {
+     "t": "7 s",
+     "for": "0.6 s",
+     "change": "mosquito7",
+     "shift": [
+      "124.2 mm",
+      "96.4 mm",
+      "101.8 mm"
+     ]
+    },
+    {
+     "t": "7.6 s",
+     "for": "0.35 s",
+     "change": "mosquito7",
+     "shift": [
+      "131.2 mm",
+      "96.4 mm",
+      "-15.7 mm"
+     ]
+    },
+    {
+     "t": "7.95 s",
+     "for": "0.5 s",
+     "change": "mosquito7",
+     "shift": [
+      "160.3 mm",
+      "118.2 mm",
+      "-171.7 mm"
+     ]
+    },
+    {
+     "t": "6.85 s",
+     "for": "0.9 s",
+     "change": "mosquito8",
+     "shift": [
+      "83.6 mm",
+      "-28.5 mm",
+      "-1.2 mm"
+     ]
+    },
+    {
+     "t": "7.75 s",
+     "for": "0.6 s",
+     "change": "mosquito8",
+     "shift": [
+      "176.3 mm",
+      "1.8 mm",
+      "-54.2 mm"
+     ]
+    },
+    {
+     "t": "8.35 s",
+     "for": "0.35 s",
+     "change": "mosquito8",
+     "shift": [
+      "183.3 mm",
+      "1.8 mm",
+      "-171.7 mm"
+     ]
+    },
+    {
+     "t": "8.7 s",
+     "for": "0.5 s",
+     "change": "mosquito8",
+     "shift": [
+      "174.9 mm",
+      "13.2 mm",
+      "-305.7 mm"
+     ]
+    },
+    {
+     "t": "7.6 s",
+     "for": "0.9 s",
+     "change": "mosquito9",
+     "shift": [
+      "136 mm",
+      "-60.2 mm",
+      "21.7 mm"
+     ]
+    },
+    {
+     "t": "8.5 s",
+     "for": "0.6 s",
+     "change": "mosquito9",
+     "shift": [
+      "165.7 mm",
+      "-110.2 mm",
+      "-31.3 mm"
+     ]
+    },
+    {
+     "t": "9.1 s",
+     "for": "0.35 s",
+     "change": "mosquito9",
+     "shift": [
+      "172.7 mm",
+      "-110.2 mm",
+      "-148.8 mm"
+     ]
+    },
+    {
+     "t": "9.45 s",
+     "for": "0.5 s",
+     "change": "mosquito9",
+     "shift": [
+      "178.8 mm",
+      "-134.7 mm",
+      "-348.8 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Inside the tube",
+   "duration": "5 s",
+   "result": "simulated",
+   "expect": [],
+   "readouts": [
+    {
+     "name": "Fan",
+     "rpm": "spin"
+    },
+    {
+     "name": "Air below the fan",
+     "wind": [
+      "body",
+      "26 mm",
+      0,
+      "5 mm"
+     ]
+    }
+   ],
+   "props": {
+    "mosquito1": null,
+    "mosquito2": null,
+    "mosquito3": null,
+    "mosquito4": null,
+    "mosquito5": null,
+    "mosquito6": null,
+    "mosquito7": null,
+    "mosquito8": null,
+    "mosquito9": null,
+    "cooler": null,
+    "co2": null
+   },
+   "camera": {
+    "from": [
+     "25 deg",
+     "14 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "1360 mm"
+    ],
+    "span": "400 mm"
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "body",
+     "opacity": 0.25
+    },
+    {
+     "t": "0.6 s",
+     "for": "0.3 s",
+     "change": "lamp",
+     "color": "#ffe2a0",
+     "glow": 1,
+     "button": "Run the fan"
+    },
+    {
+     "t": "0.6 s",
+     "for": "1 s",
+     "spin": "spin",
+     "spinSpeed": "2000 rpm"
+    },
+    {
+     "t": "4 s",
+     "for": "1 s",
+     "spin": "spin",
+     "spinSpeed": "0 rpm",
+     "button": "Stop the fan"
+    },
+    {
+     "t": "4 s",
+     "for": "0.3 s",
+     "change": "lamp",
+     "glow": 0
+    }
+   ]
+  }
+ ]
+}

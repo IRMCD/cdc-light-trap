@@ -1,0 +1,19 @@
+partdown 3
+part "CO2 grommet" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#5a5d60"
+  bought
+  // rough: its flange size isn't in the listing.
+  designation "Rubber grommet, 1/4 in bore, 3/8 in hole, 1/8 in groove (Del City 25 pack, Amazon B0778YWFSK)"
+  param groove_d: length = 9.5 mm in 6..20 mm "Groove diameter"
+  param groove_w: length = 3.2 mm in 1..6 mm "Groove width"
+  param flange_d: length = 16 mm in 9..28 mm "Flange diameter"
+  param bore: length = 6.35 mm in 4..14 mm "Bore"
+  sketch flange_plan on xy { ring = circle(d: flange_d) - circle(d: bore) }
+  upper = extrude(flange_plan, 1.6 mm)
+  sketch groove_plan on xy { ring = circle(d: groove_d) - circle(d: bore) }
+  neck = extrude(groove_plan, groove_w, down: true)
+  sketch lower_plan on xy(-groove_w) { ring = circle(d: flange_d) - circle(d: bore) }
+  lower = extrude(lower_plan, 1.6 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

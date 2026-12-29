@@ -1,0 +1,13 @@
+partdown 3
+part "Lamp socket" {
+  material "360 brass"
+  color "#c9a86a"
+  bought
+  designation "BA9s lamp socket with two 11 cm wire leads, 11 mm across, 19 mm long (uxcell 10 pack, Amazon B07CLL4W3D)"
+  // rough: the seller gives only 19 x 11 mm. The details inside are a stand-in.
+  sketch barrel_plan on xy { ring = circle(d: 11 mm) - circle(d: 9.4 mm) }
+  barrel = extrude(barrel_plan, 17 mm)
+  sketch back_plan on xy(16.5 mm) { disc = circle(d: 11 mm) }
+  back = extrude(back_plan, 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

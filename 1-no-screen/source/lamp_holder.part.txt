@@ -1,0 +1,38 @@
+partdown 3
+part "Lamp holder" {
+  material "ASA"
+  color "#5f686b"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG", warning "PETG softens sooner and ages faster in direct sun"
+
+  // rough: sized from the seller's 11 mm. Measure yours and set this about 0.4 mm larger.
+  param socket_d: length = 11.4 mm in 9..12.5 mm "Hole for the lamp socket"
+  param socket_l: length = 19 mm in 14..20 mm "Length of the lamp socket"
+  param drop: length = 23 mm in 22..40 mm "How far the lamp hangs down"
+
+  sketch barrel_plan on xy(-drop) { disc = circle(d: 17 mm) }
+  barrel = extrude(barrel_plan, drop + 1 mm)
+  sketch flange_plan on xy { disc = circle(d: 30 mm) }
+  flange = extrude(flange_plan, 3 mm)
+
+  // The socket slides up in here and stops at the ledge, so fitting a lamp can't push it out of the top.
+  sketch pocket_plan on barrel.bottom { disc = circle(d: socket_d) }
+  socket_pocket = cut(pocket_plan, depth: socket_l)
+  lead_hole = hole(flange.top, at: [0, 0], d: 7 mm)
+
+  // Slits let the four fingers bend in and grip the socket.
+  sketch slit_plan on barrel.bottom { slits = rect(1.6 mm, 30 mm) + rect(30 mm, 1.6 mm) }
+  slits = cut(slit_plan, depth: 14 mm)
+
+  // A zip tie sits in this groove and closes the fingers. Its sloped side prints without support.
+  sketch groove_half on xz { half = path([7.3 mm, 3.8 mm - drop], line([7.3 mm, 7 mm - drop]), line([10 mm, 7 mm - drop]), line([10 mm, 1.1 mm - drop])) }
+  tie_groove = cut(groove_half, axis: y)
+
+  // The lamp leads leave toward the rear leg.
+  sketch notch_plan on flange.top { notch = rect(5 mm, 16 mm, center: [0, 8 mm]) }
+  lead_notch = cut(notch_plan, depth: 3 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mouth = place(origin: [0, 0, -drop], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 3 mm], z: [0, 0, 1])
+}

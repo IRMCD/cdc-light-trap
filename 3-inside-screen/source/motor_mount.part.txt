@@ -1,0 +1,53 @@
+partdown 3
+part "Motor mount" {
+  material "ASA"
+  color "#f26b21"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG", warning "PETG softens sooner and ages faster in direct sun"
+
+  param bore: length = 84 mm in 75..105 mm "Tube bore"
+  param can_d: length = 32 mm in 24..38 mm "Motor can diameter"
+  param can_gap: length = 0.25 mm in 0.1..0.6 mm "Gap around the can, per side"
+  param cup_depth: length = 21 mm in 15..40 mm "Cup depth"
+  param floor_t: length = 2.5 mm in 2..4 mm "Cup floor"
+  let cup_r = can_d / 2 + can_gap + 2.5 mm
+  let post_r = cup_r + 3.75 mm
+
+  // Three arms leave the air path open. They stop 0.3 short of the bore.
+  sketch arm_plan on xy {
+    arm = slot(from: [0, 0], to: [0, 60 mm], width: 8 mm)
+    disc = circle(r: bore / 2 - 0.3 mm)
+    arms = spin(arm, count: 3) & disc
+  }
+  arms = extrude(arm_plan, 12 mm)
+
+  // The cup holds the motor by its can, since the screw hole spacing is not published.
+  sketch cup_plan on xy {
+    cup = circle(r: cup_r)
+    post = circle(d: 8 mm, center: [0, post_r])
+    outline = cup + spin(post, count: 3)
+  }
+  cup = extrude(cup_plan, floor_t + cup_depth)
+  can_seat = hole(cup.top, at: [0, 0], d: can_d + 2 * can_gap, depth: cup_depth)
+
+  // The shaft and its bearing pass through here.
+  shaft_opening = hole(cup.bottom, at: [0, 0], d: 22 mm)
+
+  // Screws from outside the tube.
+  frame arm_end = place(origin: [0, bore / 2 - 0.3 mm, 6 mm], z: [0, 1, 0])
+  arm_pilot = hole(arm_end, at: [0, 0], d: 2.5 mm, depth: 9 mm)
+  arm_pilots = spin(arm_pilot, count: 3, about: z)
+
+  // A zip tie through the rear arm holds the motor wires up, clear of the fan.
+  frame rear_arm_side = place(origin: [4 mm, 29.5 mm, 7 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch wire_tie_plan on rear_arm_side { tie = rect(4.5 mm, 2.4 mm) }
+  wire_tie_slot = cut(wire_tie_plan)
+
+  // Screws for the motor cap.
+  cap_pilots = hole(cup.top, at: ring(center: [0, 0], d: 2 * post_r, count: 3, start: 90 deg), d: 2.5 mm, depth: 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [0, 0, floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_rim = place(origin: [0, 0, floor_t + cup_depth], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

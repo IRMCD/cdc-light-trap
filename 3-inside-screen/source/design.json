@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T00:10:00Z"
+ },
+ "title": "CDC mini light trap",
+ "units": "metric",
+ "couldInjure": true,
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Hang it at dusk and run the fan"
+  },
+  {
+   "title": "Build it",
+   "about": "Print the trap and lid, and wire 6 V"
+  },
+  {
+   "title": "Check airflow",
+   "about": "Estimate fan flow against a stock trap"
+  },
+  {
+   "title": "Compare lamps",
+   "about": "Estimate run time, CM-47 against LED"
+  }
+ ]
+}

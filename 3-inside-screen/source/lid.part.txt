@@ -1,0 +1,68 @@
+partdown 3
+part "Printed lid" {
+  material "ASA"
+  color "#2b2b2d"
+  made by print(walls: 4, infill: 100, multicolor: true, piece: "lid")
+  or made by print(walls: 4, infill: 100, multicolor: true, piece: "lid"), material "PETG", warning "PETG softens sooner and ages faster in direct sun"
+
+  param d: length = 300 mm in 240..310 mm "Lid diameter"
+  param t: length = 2.4 mm in 2..4 mm "Lid thickness"
+  param rim_h: length = 14 mm in 6..25 mm "Drip edge depth"
+  param rim_w: length = 2.4 mm in 1.6..4 mm "Drip edge thickness"
+  param hole_d: length = 6.8 mm in 6.5..11 mm "Hole for the lid bolt"
+  param rib_h: length = 13 mm in 0..13 mm "Rib depth"
+  param rib_n: count = 12 in 6..16 "Ribs"
+  param rib_w: length = 2.8 mm in 1.6..4 mm "Rib thickness"
+  // Sized for a rubber grommet with a 1/4 in bore, a 3/8 in mounting hole and a 1/8 in groove.
+  param hub_d: length = 64 mm in 55..76 mm "Hub diameter"
+  param boss_t: length = 6 mm in 4..6 mm "Lid thickness at the middle"
+  param co2_hole: length = 9.6 mm in 6..20 mm "Hole for the CO2 grommet"
+  param co2_panel: length = 3.2 mm in 2.6..5 mm "Lid thickness at the grommet"
+  param co2_r: length = 62 mm in 56..66 mm "CO2 tube distance from the middle"
+  param ink: length = 0.8 mm in 0.4..1.2 mm "Depth of the colors"
+
+  sketch disc_plan on xy { disc = circle(d: d) }
+  disc = extrude(disc_plan, t)
+  // The lip makes rain drip off the edge instead of running back to the light.
+  sketch rim_plan on xy { ring = circle(d: d) - circle(d: d - 2 * rim_w) }
+  rim = extrude(rim_plan, rim_h, down: true)
+  rim_round = fillet(edges(disc.bottom, rim.sides, concave), 2 mm)
+  // Twelve ribs and a hub stop the thin plate from flapping, sagging or warping.
+  let rib_a = 180 deg / rib_n
+  let rib_r = (d / 2 + 27 mm - rim_w / 2) / 2
+  sketch rib_plan on xy { ribs = spin(rect(d / 2 - 27 mm - rim_w / 2, rib_w, center: [rib_r * cos(rib_a), rib_r * sin(rib_a)], turn: rib_a), count: rib_n) }
+  ribs = extrude(rib_plan, rib_h, down: true)
+  sketch hub_plan on xy { hub = circle(d: hub_d) - circle(d: 52 mm) }
+  hub = extrude(hub_plan, rib_h, down: true)
+  // A thick middle carries a knock on the edge into the lid adapter. Much thicker, and a 1 in eye bolt would be too short.
+  sketch boss_plan on xy { boss = circle(d: hub_d - 1 mm) }
+  boss = extrude(boss_plan, boss_t - t, down: true)
+  // Rounding this corner keeps the knock from peeling the layers apart.
+  hub_round = fillet(edges(boss.end, hub.sides), 3.3 mm)
+  // A bevel gives the first layers a clean edge on the bed.
+  bevel = chamfer(edges(disc.top, disc.sides), 1 mm)
+  bolt_hole = hole(disc.top, at: [0, 0], d: hole_d)
+
+  // A pad underneath brings the lid up to the grommet's groove width. The tube then hangs just outside the trap's opening.
+  sketch co2_plan on xy { pad = circle(d: co2_hole + 13 mm, center: [0, -co2_r]) }
+  co2_pad = extrude(co2_plan, co2_panel - t, down: true)
+  co2_through = hole(disc.top, at: [0, -co2_r], d: co2_hole)
+
+  // Shallow pockets that the colored plastic fills, flush with the top.
+  frame art = place(origin: [-150 mm, -150 mm, t], z: [0, 0, 1], x: [1, 0, 0])
+  sketch disc_art on art { white = circle(d: 155.32 mm, center: [150 mm, 150 mm]) - import("lid_mosquito.svg") }
+  disc_pocket = cut(disc_art, depth: ink)
+  sketch ring_plan on disc.top { ring = circle(d: 240 mm) - circle(d: 231.98 mm) }
+  ring_pocket = cut(ring_plan, depth: ink)
+  sketch stars_plan on art { stars = import("lid_stars.svg") }
+  stars_pocket = cut(stars_plan, depth: ink)
+  sketch letters_plan on art { letters = import("lid_letters.svg") }
+  letters_pocket = cut(letters_plan, depth: ink)
+  sketch message_plan on art { message = import("lid_message.svg") }
+  message_pocket = cut(message_plan, depth: ink)
+
+  frame under = place(origin: [0, 0, t - boss_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame over = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame co2 = place(origin: [0, -co2_r, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, t], z: [0, 0, 1])
+}

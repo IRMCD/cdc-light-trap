@@ -1,0 +1,609 @@
+{
+ "title": "Build it",
+ "about": "Print, wire and put together one trap",
+ "show": "build",
+ "format": "4.161",
+ "migratedFrom": "e9gfub=5ziwdn_1kn959m",
+ "buy": [
+  {
+   "name": "ASA filament for the trap",
+   "note": "About {body.mass + motor_mount.mass + motor_cap.mass + fan.mass + crown.mass + lamp_holder.mass + adapter.mass as mass} for one trap without its lid, plus waste. Nothing needs supports. White or light gray stays coolest in the sun.",
+   "count": 1
+  },
+  {
+   "name": "ASA filament for the lid: black, white and red",
+   "note": "About {lid.mass as mass} of black, {lid_white.mass as mass} of white and {lid_red.mass as mass} of red, plus what each color change wastes.",
+   "count": 3
+  },
+  {
+   "name": "22 AWG stranded hookup wire, red and black",
+   "note": "About 1 ft of each, for the motor. The lamp socket and battery lead bring their own.",
+   "count": 1
+  },
+  {
+   "name": "6 V battery lead",
+   "note": "Two wire, red and black, about 3 ft long, with the connector your batteries already use. The connector must match your battery's plus and minus.",
+   "count": 1
+  },
+  {
+   "name": "Inline fuse holder with 1 A fuse",
+   "note": "Goes in the red battery wire, close to the battery plug.",
+   "count": 1
+  },
+  {
+   "name": "Adhesive lined heat shrink tubing",
+   "note": "Keeps rain out of the joints."
+  },
+  {
+   "name": "Small zip ties, up to 2.5 mm wide",
+   "count": 3
+  },
+  {
+   "name": "Super glue",
+   "note": "Only if the fan slips on its shaft."
+  }
+ ],
+ "tools": [
+  "Calipers",
+  "Soldering iron and solder",
+  "Wire strippers",
+  "Heat gun or lighter",
+  "Screwdriver to fit your 3 mm screws",
+  "2 mm drill bit",
+  "Scissors",
+  "6 V battery, for testing"
+ ],
+ "before": [
+  {
+   "title": "Measure your motor, socket and grommet",
+   "note": "Motor can: should be {motor_mount.can_d as length (mm):1} across.\nLamp socket: its body should be about 11 mm across and 19 mm long, and drop into a {lamp_holder.socket_d as length (mm):1} hole. If not, change that size first.\nGrommet: its groove should fit a {lid.co2_hole as length (mm):1} hole and a lid {lid.co2_panel as length (mm):1} thick.\nUsing an old lid instead? Its hole must pass the 1/4 in bolt."
+  },
+  {
+   "title": "Set the printer up for ASA",
+   "note": "Use an enclosed, heated chamber, about 45 to 60 °C, and a brim on the tube and the crown.\nLet the chamber cool slowly before you open the door, or corners can lift and layers can crack.\nASA gives off styrene fumes, so vent the printer outside or keep it out of rooms people use.\nThe lid prints face down, so its colors are only in the first {lid.ink as length (mm):1}. Load the three colors in the AMS, check that each color got the right slot, and leave room for the prime tower.\nThe lid is wide and thin, so give it a wide brim, and let it cool on the bed."
+  },
+  {
+   "title": "Print the fan and test it first",
+   "note": "The fan should push onto the motor shaft by hand, firmly.\nToo tight: twist a 2 mm drill bit through the hole by hand.\nToo loose: make the fan's shaft hole 0.05 mm smaller and print it again.\nAlso slip one of your nets over a printed trap body before you print a batch."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Solder wires to the motor",
+   "note": "Cut one red and one black wire, 12 in long.\nSolder one to each tab on the back of the motor. Either way round is fine for now.\nCover both joints with heat shrink.",
+   "show": [
+    "motor"
+   ]
+  },
+  {
+   "title": "Drop the motor into its mount",
+   "note": "Shaft first, so it pokes out of the big hole.\nThe motor should sit flat on the cup's floor.",
+   "moves": [
+    {
+     "add": "motor",
+     "on": "motor_mount",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Press the fan onto the shaft",
+   "note": "Rest the round bump on the back of the motor on the 1/4 in nut, flat side up, so the tabs carry no load.\nPush the tall hub straight down onto the shaft.\nStop with a 1.5 mm gap between hub and mount, about two credit cards.\nSpin it. It must not rub.",
+   "moves": [
+    {
+     "add": "fan",
+     "on": "motor",
+     "from": "-z",
+     "up": "-z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Lay the foam ring on the motor",
+   "note": "Cut it from 3 mm foam tape: 32 mm outside, 24 mm inside.\nKeep it off the solder tabs.",
+   "moves": [
+    {
+     "add": "foam",
+     "on": "motor",
+     "from": "+z",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the motor cap on",
+   "note": "Lead both wires out through the notch.\nTighten the three screws a little at a time, just until the cap sits flat. Too tight strips the plastic.",
+   "moves": [
+    {
+     "add": "motor_cap",
+     "on": "motor_mount",
+     "from": "+z"
+    },
+    {
+     "add": "cap_screws",
+     "on": "motor_cap",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Tie the motor wires to the arm",
+   "note": "Find the arm with a small slot through it. That arm goes at the back.\nLay both wires along the top of it and zip tie them down through the slot.\nLeave a little slack at the motor. Below the arm is the fan, so no wire may hang there.",
+   "show": [
+    "motor_mount"
+   ],
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      [
+       "motor",
+       "-8 mm",
+       "5 mm",
+       "23.4 mm"
+      ],
+      [
+       "motor",
+       "8 mm",
+       "5 mm",
+       "23.4 mm"
+      ]
+     ],
+     "to": [
+      [
+       "motor_mount",
+       "-1.5 mm",
+       "30 mm",
+       "13 mm"
+      ],
+      [
+       "motor_mount",
+       "1.5 mm",
+       "30 mm",
+       "13 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lower the motor into the tube",
+   "note": "The net bead is the bottom of the tube. Go in from the top, fan first.\nLine the three arms up with the lower holes, with the wired arm at the back, opposite the air arrow.\nLeave the wires hanging out of the top.",
+   "moves": [
+    {
+     "add": "motor_mount",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the mount to the tube",
+   "note": "Start all three screws before you tighten any.\nSpin the fan. It should clear the tube all the way round.",
+   "moves": [
+    {
+     "add": "mount_screws[0]",
+     "on": "body",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "mount_screws[1]",
+     "on": "body",
+     "from": [
+      -0.866,
+      -0.5,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "mount_screws[2]",
+     "on": "body",
+     "from": [
+      0.866,
+      -0.5,
+      0
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the socket in its holder",
+   "note": "Feed the leads up through the small hole in the holder.\nPush the socket in from the open end until it stops at the ledge.",
+   "moves": [
+    {
+     "add": "socket",
+     "on": "lamp_holder",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Set the lamp holder in the crown",
+   "note": "It hangs through the middle hole, with its flange resting on top. The lid adapter traps it in the next steps.\nPoint its slot along the groove, toward the leg with the zip tie slot.\nLay the leads in the groove and down the small hole beside that leg.\nNow close a zip tie in the holder's groove, under the crown, until the socket can't slide out. Trim the tail.",
+   "moves": [
+    {
+     "add": "lamp_holder",
+     "on": "crown",
+     "from": "+z"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "socket",
+      0,
+      "2 mm",
+      "19 mm"
+     ],
+     "to": [
+      [
+       "crown",
+       "-1.3 mm",
+       "28 mm",
+       "48 mm"
+      ],
+      [
+       "crown",
+       "1.3 mm",
+       "28 mm",
+       "48 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Put the nut in the lid adapter",
+   "note": "Nylon collar facing out, toward you.\nPush it to the bottom of the pocket. A bit of tape inside the pocket wall helps to hold it.",
+   "moves": [
+    {
+     "add": "nut",
+     "on": "adapter",
+     "from": "-z",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the lid adapter to the crown",
+   "note": "Check that no lead is pinched under the adapter.\nThe three screws go in from below, through the crown.",
+   "moves": [
+    {
+     "add": "adapter",
+     "on": "crown",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "adapter_screws",
+     "on": "crown",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the lamp",
+   "note": "Push it up into the socket and turn it a little until it locks.",
+   "moves": [
+    {
+     "add": "lamp",
+     "on": "socket",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the crown on the tube",
+   "note": "Slide its three tongues inside the tube until the legs rest on the rim.\nPut the leg with the zip tie slot at the back, over the motor wires.\nStart all six screws, two in each leg, then tighten them a little at a time.",
+   "moves": [
+    {
+     "add": "crown",
+     "on": "body",
+     "from": "+z"
+    },
+    {
+     "add": "crown_screws[0]",
+     "on": "body",
+     "from": [
+      0.165,
+      0.9863,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crown_screws[1]",
+     "on": "body",
+     "from": [
+      -0.9367,
+      -0.3502,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crown_screws[2]",
+     "on": "body",
+     "from": [
+      0.7716,
+      -0.6361,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crown_screws_b[0]",
+     "on": "body",
+     "from": [
+      -0.165,
+      0.9863,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crown_screws_b[1]",
+     "on": "body",
+     "from": [
+      -0.7716,
+      -0.6361,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crown_screws_b[2]",
+     "on": "body",
+     "from": [
+      0.9367,
+      -0.3502,
+      0
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Find which way round the wires go",
+   "note": "Battery unplugged, twist the three red wires together: battery, motor and lamp. Do the same with the three black.\nPlug in briefly. Air must go down the tube, as the arrow shows, so a strip of tissue at the top is pulled in.\nAir goes up: swap the two motor wires.\nLamp is dark: press it in again and check its joints, then swap the two lamp leads.",
+   "show": [
+    "body",
+    "lamp"
+   ],
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "motor_mount",
+       "-1.5 mm",
+       "30 mm",
+       "13 mm"
+      ],
+      [
+       "motor_mount",
+       "1.5 mm",
+       "30 mm",
+       "13 mm"
+      ]
+     ],
+     "to": [
+      [
+       "crown",
+       "-4 mm",
+       "30.6 mm",
+       "20 mm"
+      ],
+      [
+       "crown",
+       "4 mm",
+       "30.6 mm",
+       "20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "crown",
+       "-1.3 mm",
+       "28 mm",
+       "48 mm"
+      ],
+      [
+       "crown",
+       "1.3 mm",
+       "28 mm",
+       "48 mm"
+      ]
+     ],
+     "to": [
+      [
+       "crown",
+       "-4 mm",
+       "30.6 mm",
+       "20 mm"
+      ],
+      [
+       "crown",
+       "4 mm",
+       "30.6 mm",
+       "20 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Solder and seal the joints",
+   "note": "Unplug the battery and slide on the heat shrink first.\nSolder each bundle of three, then shrink the tubing over it. Red and black must never touch.\nThe fuse goes in the red wire, near the battery plug.",
+   "show": [
+    "crown"
+   ],
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "2 mm",
+     "ends": [
+      "solder",
+      "attached"
+     ],
+     "from": [
+      [
+       "crown",
+       "-4 mm",
+       "30.6 mm",
+       "20 mm"
+      ],
+      [
+       "crown",
+       "4 mm",
+       "30.6 mm",
+       "20 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-22.4 mm",
+       "41.5 mm",
+       "114 mm"
+      ],
+      [
+       "-24 mm",
+       "56 mm",
+       "92.5 mm"
+      ]
+     ],
+     "to": [
+      [
+       "-24 mm",
+       "75 mm",
+       "-17.5 mm"
+      ],
+      [
+       "-30 mm",
+       "75 mm",
+       "-17.5 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tie the wires to the leg",
+   "note": "Pass a zip tie through the leg's slot and round the battery lead and both joints, so a tug on the lead never reaches the solder.\nLeave about 4 in of slack in the motor wires, coiled up beside the leg and clear of the fan, so the crown can lift off. Keep them out of the tie.\nBring the lead out over the tube's rim, beside the leg.\nLet it leave the trap downward, so rain runs off it and not into the joints.",
+   "show": [
+    "crown"
+   ]
+  },
+  {
+   "title": "Put the CO2 tube in the lid",
+   "note": "The lid comes off the printer in one piece, with its colors already in it.\nSqueeze the grommet into the small hole until the lid sits in its groove all round.\nSmooth the cut ends of the 2 in copper tube, wet it and push it through, leaving about {co2_tube.above as length (mm):0} above the lid.\nPush your CO2 hose onto the top end when you hang the trap. Tie the hose up so its weight never pulls on the lid.",
+   "moves": [
+    {
+     "add": "lid_white",
+     "on": "lid",
+     "from": "+z"
+    },
+    {
+     "add": "lid_red",
+     "on": "lid",
+     "from": "+z"
+    },
+    {
+     "add": "grommet",
+     "on": "lid",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "co2_tube",
+     "on": "grommet",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the lid on",
+   "note": "Turn it so the CO2 tube sits over a gap between two of the crown's legs.\nWasher on top, rubber side down.\nTurn the eye bolt into the captured nut by hand until the lid no longer turns. Pull up gently as it starts, so the nut is drawn up.\nGo snug, not hard: it bears on plastic.\nThe 1 in bolt is only just long enough: look up from below and check that its tip reaches through the nut's nylon ring.",
+   "moves": [
+    {
+     "add": "lid",
+     "on": "adapter",
+     "from": "+z"
+    },
+    {
+     "add": "washer",
+     "on": "lid",
+     "from": "+z"
+    },
+    {
+     "add": "eye_bolt",
+     "on": "nut",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slip your net on and hang it",
+   "note": "Pull the net's sleeve up past the bead and close its band above it.\nHang the trap by the eye, plug in, and check the airflow once more.\nRun a new trap overnight indoors before it goes in the field.\nWhen you put a screw back, turn it backward until it drops into its old thread, then tighten.",
+   "moves": [
+    {
+     "add": "net",
+     "on": "body",
+     "from": "-z"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "net",
+  "foam",
+  "grommet"
+ ]
+}

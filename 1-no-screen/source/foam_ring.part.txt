@@ -1,0 +1,11 @@
+partdown 3
+part "Foam ring" {
+  material "Foam tape" (density: 0.00008 g/mm3)
+  color "#5f686b"
+  bought
+  designation "Closed cell foam tape, 3 mm thick, cut to a ring 32 mm outside, 24 mm inside"
+  // Drawn squeezed from 3 to 1.6. It takes up the spread in motor length and quiets the motor.
+  sketch plan on xy { ring = circle(d: 32 mm) - circle(d: 25.2 mm) }
+  ring = extrude(plan, 1.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

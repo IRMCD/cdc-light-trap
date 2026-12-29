@@ -1,0 +1,14 @@
+partdown 3
+part "White LED lamp" {
+  material "Polycarbonate"  (density: 0.0012 g/mm3)
+  color "#ffe3b0"
+  bought
+  designation "BA9s LED lamp, 6.3 V AC/DC, warm white 2700K, replaces 44 and 47 (PA LED 10 pack, Amazon B07FVNKQCZ)"
+  // rough: the seller gives no length, so this shape is a stand-in.
+  sketch base_plan on xy(-2 mm) { disc = circle(d: 9 mm) }
+  base = extrude(base_plan, 14 mm)
+  sketch bulb_half on xz { half = path([0, -1.5 mm], line([5 mm, -1.5 mm]), line([5 mm, -15 mm]), arc([0, -20 mm], center: [0, -15 mm], way: cw)) }
+  bulb = revolve(bulb_half, axis: y)
+  color base.sides "#c9ccce"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

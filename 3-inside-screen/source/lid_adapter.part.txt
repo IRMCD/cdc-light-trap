@@ -1,0 +1,36 @@
+partdown 3
+part "Lid adapter" {
+  material "ASA"
+  color "#f26b21"
+  made by print(walls: 5, infill: 40)
+  or made by print(walls: 5, infill: 40), material "PETG", warning "PETG softens sooner and ages faster in direct sun"
+
+  // rough: nobody has measured the lid's hole. If it isn't 1/4 in, change these three and reprint only this part.
+  param bolt_d: length = 6.8 mm in 4..11 mm "Hole for the lid bolt"
+  param nut_across: length = 11.5 mm in 7..18 mm "Nut pocket, across the flats"
+  param cap_t: length = 8 mm in 6..14 mm "Solid plastic under the lid"
+  param height: length = 31 mm in 20..40 mm "Height"
+
+  sketch post_plan on xy { disc = circle(d: 48 mm) }
+  post = extrude(post_plan, height)
+  top_edge = chamfer(edges(post.top, post.sides), 1.5 mm)
+  bolt_hole = hole(post.top, at: [0, 0], d: bolt_d)
+
+  // The pocket stops the nut from turning, so the lid tightens from above.
+  sketch pocket_plan on post.bottom { hex = ngon(6, across: nut_across) }
+  nut_pocket = cut(pocket_plan, depth: height - cap_t)
+
+  // This recess traps the lamp holder's flange.
+  flange_recess = hole(post.bottom, at: [0, 0], d: 30.4 mm, depth: 3 mm)
+
+  crown_pilots = hole(post.bottom, at: ring(center: [0, 0], d: 39 mm, count: 3, start: -30 deg), d: 2.5 mm, depth: 12 mm)
+
+  // Shallow flutes give wet hands a grip.
+  sketch flute_plan on post.top { flutes = spin(circle(d: 7 mm, center: [26.2 mm, 0]), count: 18) }
+  flutes = cut(flute_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lid_seat = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_seat = place(origin: [0, 0, height - cap_t], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, height], z: [0, 0, 1])
+}

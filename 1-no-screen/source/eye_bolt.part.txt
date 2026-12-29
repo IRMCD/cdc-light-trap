@@ -1,0 +1,13 @@
+partdown 3
+part "Eye bolt" {
+  material "304 stainless"
+  color "#b9bec2"
+  bought
+  designation "1/4-20 x 1 in shoulder eye bolt, stainless"
+  sketch shoulder_plan on xy { disc = circle(d: 14 mm) }
+  shoulder = extrude(shoulder_plan, 4 mm)
+  sketch shank_plan on xy(-25.4 mm) { disc = circle(d: 6.3 mm) }
+  shank = extrude(shank_plan, 26 mm)
+  eye = tube(along: spline([[0, 0, 5 mm], [9 mm, 0, 9 mm], [13 mm, 0, 18 mm], [9 mm, 0, 27 mm], [0, 0, 31 mm], [-9 mm, 0, 27 mm], [-13 mm, 0, 18 mm], [-9 mm, 0, 9 mm], [0, 0, 5 mm]]), d: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

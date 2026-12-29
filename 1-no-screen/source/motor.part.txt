@@ -1,0 +1,26 @@
+partdown 3
+part "Motor RF-500TB-12560" {
+  material "1018 steel"
+  color "#b9bec2"
+  bought
+  designation "RF-500TB-12560 DC motor, 6 V, 2700 rpm, 32 mm can, 2 mm shaft"
+  mass 45 g
+
+  sketch can_plan on xy { disc = circle(d: 32 mm) }
+  can = extrude(can_plan, 19.4 mm)
+  can_edge = fillet(edges(can.bottom, can.sides), 1 mm)
+  // rough: the two bearing bumps share the 5.3 mm between the published lengths. Only their sum is known.
+  sketch front_plan on can.bottom { disc = circle(d: 6.2 mm) }
+  front_bearing = extrude(front_plan, 2.3 mm)
+  sketch rear_plan on can.top { disc = circle(d: 10 mm) }
+  rear_bearing = extrude(rear_plan, 3 mm)
+  sketch terminal_plan on can.top { tabs = repeat(rect(3 mm, 0.8 mm), at: [[-8 mm, 5 mm], [8 mm, 5 mm]]) }
+  terminals = extrude(terminal_plan, 4 mm)
+  sketch shaft_plan on xy(-11.1 mm) { disc = circle(d: 2 mm) }
+  shaft = extrude(shaft_plan, 10 mm)
+
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rear = place(origin: [0, 0, 19.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // The fan's hub stops 4 mm from the can, clear of the bearing.
+  frame fan_seat = place(origin: [0, 0, -4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

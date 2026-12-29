@@ -1,0 +1,80 @@
+partdown 3
+part "Crown" {
+  material "ASA"
+  color "#f26b21"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "PETG", warning "PETG softens sooner and ages faster in direct sun"
+
+  param od: length = 89 mm in 80..110 mm "Tube outside diameter"
+  param bore: length = 84 mm in 75..105 mm "Tube bore"
+  param leg_h: length = 48 mm in 30..90 mm "Opening above the tube"
+  param leg_w: length = 26 mm in 14..30 mm "Leg width"
+  param leg_in: length = 34 mm in 34..38 mm "Radius to the inside of the legs"
+  param plate_t: length = 8 mm in 7..12 mm "Plate thickness"
+  param screw_r: length = 19.5 mm "Adapter screw circle radius"
+  param spread: angle = 9.5 deg in 6 deg..12 deg "Angle from a leg's middle to its screws"
+  let top = leg_h + plate_t
+
+  // The plate prints flat on the bed, upside down, and the legs grow from it.
+  sketch plate_plan on xy(leg_h) {
+    disc = circle(r: 28 mm)
+    spoke = rect(leg_w, od / 2, center: [0, od / 4], corner: 0)
+    outer = circle(r: od / 2)
+    outline = round(disc + (spin(spoke, count: 3) & outer), 5 mm)
+  }
+  plate = extrude(plate_plan, plate_t)
+
+  // The legs stand on the tube's rim.
+  sketch leg_plan on xy {
+    bar = rect(leg_w, 40 mm, center: [0, 54 mm])
+    band = circle(r: od / 2) - circle(r: leg_in)
+    legs = spin(bar, count: 3) & band
+  }
+  legs = extrude(leg_plan, leg_h + 1 mm)
+
+  // Thick inside corners spread the load of a gust or a snagged net.
+  leg_roots = fillet(edges(legs, plate.bottom, concave), 6 mm)
+
+  // The tongues slide inside the tube.
+  sketch tongue_plan on xy(-18 mm) {
+    bar = rect(leg_w, 40 mm, center: [0, 54 mm])
+    band = circle(r: bore / 2 - 0.25 mm) - circle(r: leg_in)
+    tongues = spin(bar, count: 3) & band
+  }
+  tongues = extrude(tongue_plan, 19 mm)
+
+
+  // The lamp holder hangs through here. Its pocket is in the lid adapter, so this part prints without supports.
+  lamp_hole = hole(plate.top, at: [0, 0], d: 17.6 mm)
+
+  // Screws come up from below, into the lid adapter.
+  adapter_holes = hole(plate.bottom.near([20 mm, 0, leg_h]), at: ring(center: [0, 0], d: 2 * screw_r, count: 3, start: -30 deg), d: 3.4 mm, counterbore_d: 6.6 mm, counterbore_depth: plate_t - 3 mm)
+
+  // Lamp leads run back along this groove and drop beside the rear leg.
+  sketch groove_plan on plate.top { groove = rect(5 mm, 24 mm, center: [0, 18 mm]) }
+  lead_groove = cut(groove_plan, depth: 3 mm)
+  sketch drop_plan on plate.top { drop = rect(5 mm, 4 mm, center: [0, 28 mm]) }
+  lead_drop = cut(drop_plan)
+
+  // Rounds the step where the legs sit on the rim, which carries the most stress.
+  step_round = fillet(edges(tongues, legs.bottom, concave), 0.7 mm)
+
+  // Six screws from outside the tube, two in each tongue.
+  let tongue_r = bore / 2 - 0.25 mm
+  frame tongue_side = place(origin: [tongue_r * sin(spread), tongue_r * cos(spread), -9 mm], z: [sin(spread), cos(spread), 0])
+  tongue_pilot = hole(tongue_side, at: [0, 0], d: 2.5 mm, depth: 9 mm)
+  tongue_pilots = spin(tongue_pilot, count: 3, about: z)
+  frame tongue_side_b = place(origin: [-tongue_r * sin(spread), tongue_r * cos(spread), -9 mm], z: [-sin(spread), cos(spread), 0])
+  tongue_pilot_b = hole(tongue_side_b, at: [0, 0], d: 2.5 mm, depth: 9 mm)
+  tongue_pilots_b = spin(tongue_pilot_b, count: 3, about: z)
+
+  // A zip tie here takes the pull off the battery lead.
+  sketch tie_plan on yz { ties = rect(2.5 mm, 5 mm, center: [37 mm, 24 mm]) }
+  tie_slot = cut(tie_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lamp_seat = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_face = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame adapter_screws = spin(place(origin: [screw_r * cos(30 deg), screw_r * sin(30 deg), top - 3 mm], z: [0, 0, -1]), count: 3, about: z)
+  frame print_bed = place(origin: [0, 0, top], z: [0, 0, 1])
+}

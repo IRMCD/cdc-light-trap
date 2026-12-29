@@ -1,0 +1,13 @@
+partdown 3
+part "CO2 tube" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#c77b4a"
+  bought
+  designation "Copper tube, 1/4 in outside, 2 in long"
+  param od: length = 0.25 inch in 4..14 mm "Outside diameter"
+  param len: length = 2 inch in 30..100 mm "Length"
+  param above: length = 20 mm in 8..40 mm "Length above the lid"
+  sketch plan on xy { ring = circle(d: od) - circle(d: od - 1.5 mm) }
+  tube = extrude(plan, len)
+  frame seat = place(origin: [0, 0, len - above], z: [0, 0, 1], x: [1, 0, 0])
+}

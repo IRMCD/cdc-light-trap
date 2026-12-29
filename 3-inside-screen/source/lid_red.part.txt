@@ -1,0 +1,12 @@
+partdown 3
+part "Lid red" {
+  material "ASA"
+  color "#e8251f"
+  made by print(walls: 4, infill: 100, multicolor: true, piece: "lid")
+  param ink: length = 0.8 mm in 0.4..1.2 mm "Depth of the colors"
+  frame art = place(origin: [-150 mm, -150 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // INDIAN RIVER MOSQUITO CONTROL, traced from the logo.
+  sketch letters_plan on art { letters = import("lid_letters.svg") }
+  letters = extrude(letters_plan, ink, down: true)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

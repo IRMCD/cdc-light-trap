@@ -1,0 +1,27 @@
+partdown 3
+part "Lid white" {
+  material "ASA"
+  color "#f4f4f0"
+  made by print(walls: 4, infill: 100, multicolor: true, piece: "lid")
+  param ink: length = 0.8 mm in 0.4..1.2 mm "Depth of the colors"
+  param bolt_d: length = 6.8 mm in 6.5..11 mm "Bolt hole"
+  param co2_hole: length = 9.6 mm in 6..20 mm "Grommet hole"
+  param co2_r: length = 62 mm in 56..66 mm "CO2 tube distance from the middle"
+  frame art = place(origin: [-150 mm, -150 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The white middle of the logo, with the mosquito left out so that the black lid shows through. Its finest lines are thickened to about 0.45 mm so a 0.4 mm nozzle can print them.
+  sketch disc_art on art { white = circle(d: 155.32 mm, center: [150 mm, 150 mm]) - import("lid_mosquito.svg") }
+  middle = extrude(disc_art, ink, down: true)
+  sketch ring_plan on xy { ring = circle(d: 240 mm) - circle(d: 231.98 mm) }
+  ring = extrude(ring_plan, ink, down: true)
+  sketch stars_plan on art { stars = import("lid_stars.svg") }
+  stars = extrude(stars_plan, ink, down: true)
+  sketch message_plan on art { message = import("lid_message.svg") }
+  message = extrude(message_plan, ink, down: true)
+  // Lets the eye bolt and the CO2 grommet through.
+  sketch holes_plan on xy {
+    bolt = circle(d: bolt_d)
+    co2 = circle(d: co2_hole, center: [0, -co2_r])
+  }
+  holes = cut(holes_plan)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

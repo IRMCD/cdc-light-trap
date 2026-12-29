@@ -1,0 +1,11 @@
+partdown 3
+part "Your catch net" {
+  material "Polyester net" (density: 0.00006 g/mm3)
+  color "#eef0ec"
+  bought
+  designation ""
+  // rough: a stand-in for the existing CDC net, whose sleeve slips over the tube.
+  sketch half on xz { bag = polygon([[46.2 mm, 20 mm], [46.2 mm, 8 mm], [47.2 mm, 5 mm], [47.2 mm, -4 mm], [62 mm, -45 mm], [62 mm, -215 mm], [50 mm, -228 mm], [0, -230 mm], [0, -229 mm], [49.5 mm, -227 mm], [61 mm, -214.5 mm], [61 mm, -45 mm], [47.05 mm, -4 mm], [47.05 mm, 5 mm], [44.6 mm, 8 mm], [44.6 mm, 20 mm]]) }
+  bag = revolve(half, axis: y)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
